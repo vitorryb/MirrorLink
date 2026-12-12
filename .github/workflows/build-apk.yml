@@ -14,7 +14,7 @@ jobs:
 
       - name: Extract MirrorLink
         run: |
-          unzip -q MirrorLink-etapa6b.zip -d /tmp/mirrorlink
+          unzip -q MirrorLink-etapa7-usb.zip -d /tmp/mirrorlink
           cp -a /tmp/mirrorlink/MirrorLink/. .
 
       - uses: actions/setup-java@v4
