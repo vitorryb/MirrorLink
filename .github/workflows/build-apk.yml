@@ -12,13 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract project ZIP
+      - name: Extract MirrorLink
         run: |
-          if [ ! -f MirrorLink-etapa4.zip ]; then
-            echo "Aguardando envio do ZIP."
-            exit 0
-          fi
-          unzip -q MirrorLink-etapa4.zip -d /tmp/mirrorlink
+          unzip -q MirrorLink-etapa5b.zip -d /tmp/mirrorlink
           cp -a /tmp/mirrorlink/MirrorLink/. .
 
       - uses: actions/setup-java@v4
@@ -30,9 +26,10 @@ jobs:
         with:
           gradle-version: 8.7
 
-      - run: gradle -p android assembleDebug --no-daemon
+      - name: Build APK
+        run: gradle -p android assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MirrorLink-debug-apk
+          name: MirrorLink-etapa5b-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
